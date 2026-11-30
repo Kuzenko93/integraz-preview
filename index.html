@@ -3,7 +3,7 @@
 <head><meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#152c20">
+  <meta name="theme-color" content="#2a1f18">
   <title>INTEGRAZ — Zemědělství v severních Čechách</title>
   <meta name="description" content="Poznejte zemědělskou společnost INTEGRAZ v severních Čechách. Pěstujeme plodiny, chováme prasata, býky a brojlery a zajišťujeme zemědělskou mechanizaci.">
   <link rel="canonical" href="https://integraz.net/">
@@ -20,29 +20,18 @@
   <meta property="og:image" content="https://integraz.net/images/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="images/favicon.png">
-  <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="images/hero.webp" as="image" media="(min-width:701px)">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="images/hero.webp" as="image" media="(min-width:761px)">
+  <link rel="preload" href="images/hero-m.webp" as="image" media="(max-width:760px)">
+  <link rel="stylesheet" href="styles.css?v=2">
   <script>document.documentElement.classList.replace("no-js","js");</script>
 </head>
 <body id="top">
   <a class="skip" href="#main"><span data-i18n="skip">Přejít na obsah</span></a>
 
-  <!-- PRELOADER: logo outline draws, then a curtain wipes up -->
-  <div class="loader" aria-hidden="true">
-    <div class="loader-inner">
-      <svg class="loader-logo" viewBox="0 0 640 120" role="presentation">
-        <text x="50%" y="88" text-anchor="middle">INTEGRAZ</text>
-      </svg>
-      <div class="loader-bar"><span></span></div>
-    </div>
-  </div>
-
-  <!-- Custom cursor (desktop only) -->
-  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"></span></div>
-
   <header class="site-header">
-    <div class="shell mast">
+    <div class="mast">
       <a class="brand" href="#top" aria-label="INTEGRAZ"><img src="images/logo-mark.png" alt="" width="36" height="26"><span>INTEGRAZ</span></a>
       <nav class="desktop-nav" aria-label="Hlavní navigace" data-aria="siteNav">
         <a href="#sales" class="nav-sales"><span data-i18n="navSales">Prodej prasat</span></a>
@@ -55,7 +44,7 @@
         <div class="lang-switch" role="group" data-aria="langLabel" aria-label="Jazyk">
           <button type="button" data-lang="cs" lang="cs">CZ</button><button type="button" data-lang="en" lang="en">EN</button><button type="button" data-lang="de" lang="de">DE</button>
         </div>
-        <a class="btn btn-gold header-contact magnetic" href="#contact"><span data-i18n="navContact">Kontakt</span><i class="icon i-arrow-up-right" aria-hidden="true"></i></a>
+        <a class="btn btn-field header-contact" href="#contact"><span data-i18n="navContact">Kontakt</span></a>
         <button class="menu-btn" type="button" data-menu-toggle aria-controls="mobile-nav" aria-expanded="false" aria-label="Otevřít nabídku"><i class="icon i-menu" aria-hidden="true"></i></button>
       </div>
     </div>
@@ -65,180 +54,176 @@
   </header>
 
   <main id="main">
-    <!-- ================= HERO ================= -->
-    <section class="hero" aria-labelledby="hero-title" data-bg="#0f1f16">
+    <!-- ================= HERO =================
+         Ploughed-field furrows (drawn by script.js) + the aerial photo cut as a field parcel. -->
+    <section class="hero" aria-labelledby="hero-title">
+      <svg class="furrows" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
       <!-- VIDEO SLOT "hero": set VIDEOS.hero in content.js (e.g. "videos/hero.mp4").
-           Until then the photo below is used with a slow Ken Burns zoom.
-           Replace images/hero.* with a licensed company photo. -->
-      <div class="hero-media" data-video-slot="hero" data-depth="0.04">
+           Until then the photo below is used with a slow zoom. Replace images/hero.* with a company photo. -->
+      <div class="hero-parcel" data-video-slot="hero">
         <picture class="kenburns">
-          <source media="(max-width:700px)" srcset="images/hero-m.webp" type="image/webp">
+          <source media="(max-width:760px)" srcset="images/hero-m.webp" type="image/webp">
           <source srcset="images/hero.webp" type="image/webp">
-          <img src="images/hero.jpg" alt="Zemědělská krajina" data-alt="heroAlt" width="1712" height="990" fetchpriority="high">
+          <img src="images/hero.jpg" alt="Zemědělská krajina" data-alt="heroAlt" width="1600" height="925" fetchpriority="high">
         </picture>
       </div>
-      <div class="hero-shade"></div>
-      <div class="hero-grain" aria-hidden="true"></div>
-      <div class="shell hero-main">
-        <p class="hero-place" data-hero-fade><i class="icon i-map-pin" aria-hidden="true"></i><span data-i18n="heroKicker">Severní Čechy · Česká republika</span><span class="hero-group-badge"><span data-i18n="groupBadge">Součást skupiny TEXAL</span></span></p>
-        <h1 id="hero-title" data-split="chars">
-          <span class="line" data-i18n="heroLine1">Kořeny v půdě.</span>
-          <em class="line" data-i18n="heroLine2">Pěstujeme budoucnost.</em>
+      <div class="hero-copy">
+        <p class="hero-place" data-hero-fade><span data-i18n="heroKicker">Severní Čechy, Česká republika</span></p>
+        <h1 id="hero-title">
+          <span class="line l1"><span class="ink" data-i18n="heroLine1">Kořeny v půdě.</span><i class="blade" aria-hidden="true"></i></span>
+          <span class="line l2"><span class="ink" data-i18n="heroLine2">Pěstujeme budoucnost.</span><i class="blade" aria-hidden="true"></i></span>
         </h1>
         <p class="hero-intro" data-hero-fade><span data-i18n="heroIntro">V severních Čechách propojujeme práci na poli, chov zvířat a zemědělskou techniku.</span></p>
         <div class="actions" data-hero-fade>
-          <a class="btn btn-gold magnetic" href="#sales"><span data-i18n="heroSales">Prodej prasat</span><i class="icon i-arrow-right" aria-hidden="true"></i></a>
-          <a class="btn btn-ghost magnetic" href="#divisions"><span data-i18n="ourWork">Naše činnost</span><i class="icon i-arrow-down" aria-hidden="true"></i></a>
-          <a class="btn btn-ghost magnetic hide-sm" href="#careers"><span data-i18n="joinTeam">Přidejte se k nám</span><i class="icon i-arrow-up-right" aria-hidden="true"></i></a>
+          <a class="btn btn-field" href="#sales"><span data-i18n="heroSales">Prodej prasat</span></a>
+          <a class="btn btn-line" href="#divisions"><span data-i18n="ourWork">Naše činnost</span></a>
+          <a class="btn btn-line hide-sm" href="#careers"><span data-i18n="joinTeam">Přidejte se k nám</span></a>
         </div>
       </div>
-      <div class="shell hero-foot">
-        <a href="#facts" class="scroll-indicator" aria-label="Další část stránky" data-aria="scrollLabel"><span class="mouse"><span class="wheel"></span></span><span class="scroll-text" data-i18n="scrollHint">Scroll</span></a>
+      <div class="hero-foot" data-hero-fade>
+        <p class="coords" aria-hidden="true">50,4507° N<br>14,2779° E</p>
+        <a class="group-tag" href="#group"><span data-i18n="groupBadge">Součást skupiny TEXAL</span></a>
         <button type="button" class="motion" data-motion aria-label="Pozastavit pohyb" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
       </div>
     </section>
 
-    <!-- ================= FACTS ================= -->
-    <section id="facts" class="stats" data-bg="#152c20">
-      <div class="shell">
-        <h2 class="sr" data-i18n="factsLabel">Čísla společnosti</h2>
-        <dl>
-          <div class="metric"><dt><span data-i18n="metricYear">Rok založení</span></dt><dd><span aria-hidden="true"><span data-count="1992">1992</span></span><span class="sr">1992</span></dd></div>
-          <!-- verify: ≈3 000 ha across the group — confirm the figure with the company -->
-          <div class="metric"><dt><span data-i18n="metricArea">Hektarů ve skupině</span></dt><dd><span aria-hidden="true">≈<span data-count="3000">3 000</span></span><span class="sr">≈3000</span></dd></div>
-          <div class="metric"><dt><span data-i18n="metricDivisions">Oborů činnosti</span></dt><dd><span aria-hidden="true"><span data-count="5">5</span></span><span class="sr">5</span></dd></div>
-        </dl>
-      </div>
+    <!-- ================= FACTS (land-register row) ================= -->
+    <section id="facts" class="register">
+      <h2 class="sr" data-i18n="factsLabel">Čísla společnosti</h2>
+      <dl class="register-row">
+        <div class="reg"><dt><span data-i18n="metricYear">Rok založení</span></dt><dd><span aria-hidden="true"><span data-count="1992">1992</span></span><span class="sr">1992</span></dd></div>
+        <!-- verify: ≈3 000 ha across the group — confirm the figure with the company -->
+        <div class="reg"><dt><span data-i18n="metricArea">Hektarů ve skupině</span></dt><dd><span aria-hidden="true">≈<span data-count="3000">3 000</span></span><span class="sr">≈3000</span></dd></div>
+        <div class="reg"><dt><span data-i18n="metricDivisions">Oborů činnosti</span></dt><dd><span aria-hidden="true"><span data-count="5">5</span></span><span class="sr">5</span></dd></div>
+      </dl>
     </section>
 
-    <!-- ================= MARQUEE ================= -->
-    <div class="marquee" aria-hidden="true" data-bg="#152c20">
-      <div class="marquee-track">
-        <div class="marquee-group"><span data-i18n="pigs">Chov prasat</span><b>✦</b><span data-i18n="bulls">Výkrm býků</span><b>✦</b><span data-i18n="broilers">Chov brojlerů</span><b>✦</b><span data-i18n="crops">Rostlinná výroba</span><b>✦</b><span data-i18n="machinery">Mechanizace</span><b>✦</b></div>
-        <div class="marquee-group"><span data-i18n="pigs">Chov prasat</span><b>✦</b><span data-i18n="bulls">Výkrm býků</span><b>✦</b><span data-i18n="broilers">Chov brojlerů</span><b>✦</b><span data-i18n="crops">Rostlinná výroba</span><b>✦</b><span data-i18n="machinery">Mechanizace</span><b>✦</b></div>
+    <!-- ================= CROP ROWS (marquee) ================= -->
+    <div class="rows" aria-hidden="true">
+      <div class="rows-track">
+        <div class="rows-group"><span data-i18n="pigs">Chov prasat</span><b></b><span data-i18n="bulls">Výkrm býků</span><b></b><span data-i18n="broilers">Chov brojlerů</span><b></b><span data-i18n="crops">Rostlinná výroba</span><b></b><span data-i18n="machinery">Mechanizace</span><b></b></div>
+        <div class="rows-group"><span data-i18n="pigs">Chov prasat</span><b></b><span data-i18n="bulls">Výkrm býků</span><b></b><span data-i18n="broilers">Chov brojlerů</span><b></b><span data-i18n="crops">Rostlinná výroba</span><b></b><span data-i18n="machinery">Mechanizace</span><b></b></div>
       </div>
     </div>
 
     <!-- ================= PIG SALES (priority) ================= -->
-    <section id="sales" class="sales" data-bg="#f5f3e9">
-      <div class="shell sales-grid">
+    <section id="sales" class="sales">
+      <div class="sales-grid">
         <!-- VIDEO SLOT "sales": set VIDEOS.sales in content.js (e.g. "videos/pigs.mp4"). -->
-        <div class="sales-media curtain" data-video-slot="sales">
-          <picture class="parallax-img"><source srcset="images/pigs.webp" type="image/webp"><img src="images/pigs.jpg" alt="Prasata v chovu" data-alt="pigsAlt" width="900" height="900" loading="lazy"></picture>
+        <div class="sales-media parcel-reveal" data-video-slot="sales">
+          <picture class="drift"><source srcset="images/pigs.webp" type="image/webp"><img src="images/pigs.jpg" alt="Prasata v chovu" data-alt="pigsAlt" width="900" height="900" loading="lazy"></picture>
         </div>
         <div class="sales-copy">
-          <p class="eyebrow"><b aria-hidden="true"></b><span data-i18n="salesKicker">Prodej prasat</span></p>
-          <h2 data-split="words"><span data-i18n="salesTitle">Prasata z vlastního chovu.</span></h2>
-          <p class="lede fade-up"><span data-i18n="salesBody"></span></p>
-          <p class="pending-copy fade-up"><span data-i18n="salesPending"></span></p>
-          <a class="btn btn-dark magnetic fade-up" href="#contact" data-enquiry="pigs"><span data-i18n="salesCta">Poptat prasata</span><i class="icon i-arrow-up-right" aria-hidden="true"></i></a>
+          <p class="tag"><span data-i18n="salesKicker">Prodej prasat</span></p>
+          <h2 class="plough"><span data-i18n="salesTitle">Prasata z vlastního chovu.</span></h2>
+          <p class="lede"><span data-i18n="salesBody"></span></p>
+          <p class="pending-copy"><span data-i18n="salesPending"></span></p>
+          <a class="btn btn-soil" href="#contact" data-enquiry="pigs"><span data-i18n="salesCta">Poptat prasata</span></a>
         </div>
       </div>
     </section>
 
-    <!-- ================= ROOTS (pinned horizontal timeline) ================= -->
-    <section id="about" class="roots" data-bg="#fcfbf6">
+    <!-- ================= ROOTS (pinned horizontal timeline — a real sequence) ================= -->
+    <section id="about" class="roots">
       <div class="roots-pin">
-        <div class="roots-head shell">
-          <p class="eyebrow"><b aria-hidden="true"></b><span data-i18n="rootsKicker">Naše kořeny</span></p>
-          <h2 data-split="words"><span data-i18n="rootsTitle">Ze Záhorčí do dnešních dnů.</span></h2>
+        <div class="roots-head">
+          <h2 class="plough"><span data-i18n="rootsTitle">Ze Záhorčí do dnešních dnů.</span></h2>
+          <p class="lede"><span data-i18n="rootsIntro"></span></p>
         </div>
-        <div class="roots-progress" aria-hidden="true"><span></span></div>
+        <div class="roots-line" aria-hidden="true"><span></span></div>
         <ol class="roots-track" data-aria="timelineLabel" aria-label="Časová osa společnosti">
-          <li class="roots-card roots-intro"><p class="lede"><span data-i18n="rootsIntro"></span></p></li>
-          <li class="roots-card"><div class="date">1992</div><h3><span data-i18n="rootsYearTitle"></span></h3><p><span data-i18n="rootsYearBody"></span></p></li>
-          <li class="roots-card"><div class="date">2004</div><h3><span data-i18n="rootsPermitTitle"></span></h3><p><span data-i18n="rootsPermitBody"></span></p></li>
-          <li class="roots-card"><div class="date"><span data-i18n="rootsToday">Dnes</span></div><h3><span data-i18n="rootsTodayTitle"></span></h3><p><span data-i18n="rootsTodayBody"></span></p></li>
+          <li class="roots-item"><div class="date">1992</div><h3><span data-i18n="rootsYearTitle"></span></h3><p><span data-i18n="rootsYearBody"></span></p></li>
+          <li class="roots-item"><div class="date">2004</div><h3><span data-i18n="rootsPermitTitle"></span></h3><p><span data-i18n="rootsPermitBody"></span></p></li>
+          <li class="roots-item"><div class="date"><span data-i18n="rootsToday">Dnes</span></div><h3><span data-i18n="rootsTodayTitle"></span></h3><p><span data-i18n="rootsTodayBody"></span></p></li>
         </ol>
       </div>
     </section>
 
     <!-- ================= PRINCIPLES ================= -->
-    <section class="principles" data-bg="#203b2c">
-      <div class="shell section">
-        <div class="section-head">
-          <p class="eyebrow"><b aria-hidden="true"></b><span data-i18n="principlesKicker">Poslání a vize</span></p>
-          <h2 data-split="words"><span data-i18n="principlesTitle">Co nás vede.</span></h2>
-        </div>
-        <div class="principle-grid">
-          <article class="principle fade-up"><i class="icon i-compass" aria-hidden="true"></i><h3><span data-i18n="mission"></span></h3><p class="pending-copy"><span data-i18n="missionPending"></span></p></article>
-          <article class="principle fade-up"><i class="icon i-eye" aria-hidden="true"></i><h3><span data-i18n="vision"></span></h3><p class="pending-copy"><span data-i18n="visionPending"></span></p></article>
-          <article class="principle fade-up"><i class="icon i-sprout" aria-hidden="true"></i><h3><span data-i18n="values"></span></h3><ul id="company-values" class="value-list"></ul><p class="pending-copy" id="values-pending"><span data-i18n="valuesPending"></span></p></article>
+    <section class="principles">
+      <div class="principles-inner">
+        <h2 class="plough"><span data-i18n="principlesTitle">Co nás vede.</span></h2>
+        <div class="principle-list">
+          <article class="principle"><h3><span data-i18n="mission"></span></h3><p class="pending-copy"><span data-i18n="missionPending"></span></p></article>
+          <article class="principle"><h3><span data-i18n="vision"></span></h3><p class="pending-copy"><span data-i18n="visionPending"></span></p></article>
+          <article class="principle"><h3><span data-i18n="values"></span></h3><ul id="company-values" class="value-list"></ul><p class="pending-copy" id="values-pending"><span data-i18n="valuesPending"></span></p></article>
         </div>
       </div>
     </section>
 
     <!-- ================= DIVISIONS (pinned full-screen sequence) ================= -->
-    <section id="divisions" class="divisions" data-bg="#0f1f16">
-      <div class="shell div-intro">
-        <p class="eyebrow"><b aria-hidden="true"></b><span data-i18n="divKicker">Naše činnost</span></p>
-        <h2 data-split="words"><span data-i18n="divTitle">Na polích i ve stájích.</span></h2>
-        <p class="lede fade-up"><span data-i18n="divIntro"></span></p>
+    <section id="divisions" class="divisions">
+      <div class="div-intro">
+        <h2 class="plough"><span data-i18n="divTitle">Na polích i ve stájích.</span></h2>
+        <p class="lede"><span data-i18n="divIntro"></span></p>
       </div>
       <div class="div-stage">
+        <ul class="div-legend" aria-hidden="true">
+          <li><span data-i18n="pigs">Chov prasat</span></li><li><span data-i18n="bulls">Výkrm býků</span></li><li><span data-i18n="broilers">Chov brojlerů</span></li><li><span data-i18n="crops">Rostlinná výroba</span></li><li><span data-i18n="machinery">Mechanizace</span></li>
+        </ul>
         <!-- Pigs first: sales focus. VIDEO SLOT "pigs" -->
         <article class="div-panel" id="division-pigs">
           <div class="div-media" data-video-slot="pigs"><picture><source srcset="images/pigs.webp" type="image/webp"><img src="images/pigs.jpg" alt="Prasata v chovu" data-alt="pigsAlt" width="900" height="900" loading="lazy"></picture></div>
-          <div class="div-copy shell"><span class="div-num">01</span><h3><span data-i18n="pigs">Chov prasat</span></h3><p><span data-i18n="pigsDesc"></span></p>
-            <a class="btn btn-gold magnetic" href="#contact" data-enquiry="pigs"><span data-i18n="salesCta">Poptat prasata</span><i class="icon i-arrow-up-right" aria-hidden="true"></i></a></div>
+          <div class="div-copy"><h3><span data-i18n="pigs">Chov prasat</span></h3><p><span data-i18n="pigsDesc"></span></p>
+            <a class="btn btn-field" href="#contact" data-enquiry="pigs"><span data-i18n="salesCta">Poptat prasata</span></a></div>
         </article>
         <article class="div-panel" id="division-bulls">
           <div class="div-media"><picture><source srcset="images/bulls.webp" type="image/webp"><img src="images/bulls.jpg" alt="Skot na farmě" data-alt="bullsAlt" width="900" height="600" loading="lazy"></picture></div>
-          <div class="div-copy shell"><span class="div-num">02</span><h3><span data-i18n="bulls">Výkrm býků</span></h3><p><span data-i18n="bullsDesc"></span></p></div>
+          <div class="div-copy"><h3><span data-i18n="bulls">Výkrm býků</span></h3><p><span data-i18n="bullsDesc"></span></p></div>
         </article>
         <article class="div-panel" id="division-broilers">
           <div class="div-media"><picture><source srcset="images/broilers.webp" type="image/webp"><img src="images/broilers.jpg" alt="Drůbež na farmě" data-alt="broilersAlt" width="640" height="427" loading="lazy"></picture></div>
-          <div class="div-copy shell"><span class="div-num">03</span><h3><span data-i18n="broilers">Chov brojlerů</span></h3><p><span data-i18n="broilersDesc"></span></p></div>
+          <div class="div-copy"><h3><span data-i18n="broilers">Chov brojlerů</span></h3><p><span data-i18n="broilersDesc"></span></p></div>
         </article>
         <!-- VIDEO SLOT "crops" -->
         <article class="div-panel" id="division-crops">
           <div class="div-media" data-video-slot="crops"><picture><source srcset="images/crops.webp" type="image/webp"><img src="images/crops.jpg" alt="Polní plodiny" data-alt="cropsAlt" width="600" height="900" loading="lazy"></picture></div>
-          <div class="div-copy shell"><span class="div-num">04</span><h3><span data-i18n="crops">Rostlinná výroba</span></h3><p><span data-i18n="cropsDesc"></span></p></div>
+          <div class="div-copy"><h3><span data-i18n="crops">Rostlinná výroba</span></h3><p><span data-i18n="cropsDesc"></span></p></div>
         </article>
         <article class="div-panel" id="division-machinery">
           <div class="div-media"><picture><source srcset="images/machinery.webp" type="image/webp"><img src="images/machinery.jpg" alt="Zemědělská technika při práci" data-alt="machineryAlt" width="1000" height="667" loading="lazy"></picture></div>
-          <div class="div-copy shell"><span class="div-num">05</span><h3><span data-i18n="machinery">Mechanizace</span></h3><p><span data-i18n="machineryDesc"></span></p></div>
+          <div class="div-copy"><h3><span data-i18n="machinery">Mechanizace</span></h3><p><span data-i18n="machineryDesc"></span></p></div>
         </article>
       </div>
     </section>
 
     <!-- ================= CAREERS ================= -->
-    <section class="careers" id="careers" data-bg="#f5f3e9">
-      <div class="shell career-grid">
-        <div class="career-photo curtain"><picture class="parallax-img"><source srcset="images/careers.webp" type="image/webp"><img src="images/careers.jpg" alt="Krajina s polnostmi" data-alt="careersAlt" width="1280" height="959" loading="lazy"></picture></div>
+    <section class="careers" id="careers">
+      <div class="career-grid">
         <div class="career-copy">
-          <p class="eyebrow"><b aria-hidden="true"></b><span data-i18n="careersKicker">Kariéra</span></p>
-          <h2 data-split="words"><span data-i18n="careersTitle">Práce v našem týmu.</span></h2>
-          <p class="lede fade-up"><span data-i18n="careersIntro"></span></p>
-          <h3 class="fade-up"><span data-i18n="vacancies">Volné pozice</span></h3>
+          <h2 class="plough"><span data-i18n="careersTitle">Práce v našem týmu.</span></h2>
+          <p class="lede"><span data-i18n="careersIntro"></span></p>
+          <h3><span data-i18n="vacancies">Volné pozice</span></h3>
           <ul class="vacancy-list" id="vacancy-list"></ul>
-          <p class="pending-copy fade-up" id="vacancy-pending"><span data-i18n="vacanciesPending"></span></p>
-          <a class="btn btn-dark magnetic fade-up" href="#contact" data-apply><span data-i18n="apply">Mám zájem o práci</span><i class="icon i-arrow-up-right" aria-hidden="true"></i></a>
+          <p class="pending-copy" id="vacancy-pending"><span data-i18n="vacanciesPending"></span></p>
+          <a class="btn btn-soil" href="#contact" data-apply><span data-i18n="apply">Mám zájem o práci</span></a>
         </div>
+        <div class="career-photo parcel-reveal"><picture class="drift"><source srcset="images/careers.webp" type="image/webp"><img src="images/careers.jpg" alt="Krajina s polnostmi" data-alt="careersAlt" width="1200" height="899" loading="lazy"></picture></div>
       </div>
     </section>
 
-    <!-- ================= GROUP (separate site, part of TEXAL group) ================= -->
-    <section id="group" class="group" data-bg="#e4bf71">
-      <div class="shell group-inner">
-        <p class="eyebrow"><b aria-hidden="true"></b><span data-i18n="groupKicker">Naše skupina</span></p>
-        <div class="group-logos fade-up" aria-hidden="true"><span>INTEGRAZ</span><i>+</i><span>TEXAL</span></div>
-        <h2 data-split="words"><span data-i18n="groupTitle">Samostatná firma. Silná skupina.</span></h2>
-        <p class="lede fade-up"><span data-i18n="groupIntro"></span></p>
-        <a class="btn btn-dark magnetic fade-up" href="https://texal.cz/" target="_blank" rel="noopener noreferrer"><span data-i18n="visitTexal">Navštívit TEXAL</span><i class="icon i-arrow-up-right" aria-hidden="true"></i></a>
+    <!-- ================= GROUP (separate company, part of TEXAL group) ================= -->
+    <section id="group" class="group">
+      <div class="group-inner">
+        <p class="tag"><span data-i18n="groupKicker">Naše skupina</span></p>
+        <p class="group-pair" aria-hidden="true"><span>INTEGRAZ</span><span class="amp">+</span><span>TEXAL</span></p>
+        <div class="group-copy">
+          <h2 class="plough"><span data-i18n="groupTitle">Samostatná firma. Silná skupina.</span></h2>
+          <p class="lede"><span data-i18n="groupIntro"></span></p>
+          <a class="btn btn-soil" href="https://texal.cz/" target="_blank" rel="noopener noreferrer"><span data-i18n="visitTexal">Navštívit TEXAL</span><i class="icon i-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
       </div>
     </section>
 
     <!-- ================= CONTACT ================= -->
-    <section class="contact" id="contact" data-bg="#fcfbf6">
-      <div class="shell section">
-        <div class="section-head">
-          <p class="eyebrow"><b aria-hidden="true"></b><span data-i18n="contactKicker">Kontakt</span></p>
-          <h2 data-split="words"><span data-i18n="contactTitle">Spojte se s námi.</span></h2>
-          <p class="lede fade-up"><span data-i18n="contactIntro"></span></p>
+    <section class="contact" id="contact">
+      <div class="contact-inner">
+        <div class="contact-head">
+          <h2 class="plough"><span data-i18n="contactTitle">Spojte se s námi.</span></h2>
+          <p class="lede"><span data-i18n="contactIntro"></span></p>
         </div>
         <div class="contact-layout">
-          <div class="contact-details fade-up">
+          <div class="contact-details">
             <h3 data-i18n="ctOffice">Sídlo společnosti</h3>
             <address>INTEGRAZ, spol. s r.o. pro ŽV Záhorčí<br>Kyškovice 138<br>413 01 Kyškovice<br><span data-i18n="ctCountry">Česká republika</span></address>
             <dl class="contact-directory">
@@ -256,7 +241,7 @@
               <div id="map-host"></div>
             </section>
           </div>
-          <form id="contact-form" class="contact-form fade-up" aria-labelledby="contact-form-title" method="post">
+          <form id="contact-form" class="contact-form" aria-labelledby="contact-form-title" method="post">
             <h3 id="contact-form-title" data-i18n="ctFormTitle">Napište nám</h3>
             <div aria-hidden="true" class="contact-trap"><label for="ct-website">Website<input id="ct-website" type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
             <div class="contact-fields">
@@ -272,7 +257,7 @@
               </select></label>
             <label for="ct-message"><span data-i18n="ctMessage">Zpráva</span><textarea id="ct-message" name="message" rows="4" maxlength="3000" required></textarea></label>
             <p id="ct-note" class="contact-note" data-i18n="ctLocalNote"></p>
-            <button class="contact-submit btn btn-dark" type="submit" id="ct-submit" disabled aria-describedby="ct-note"><span id="ct-action" data-i18n="ctSave">Stáhnout koncept</span><span aria-hidden="true"> →</span></button>
+            <button class="contact-submit btn btn-soil" type="submit" id="ct-submit" disabled aria-describedby="ct-note"><span id="ct-action" data-i18n="ctSave">Stáhnout koncept</span></button>
             <button class="contact-alternate" type="button" id="ct-download" hidden data-i18n="ctSave">Stáhnout koncept</button>
             <p id="ct-status" class="contact-status" role="status" aria-live="polite"></p>
           </form>
@@ -281,14 +266,15 @@
     </section>
   </main>
 
-  <footer class="site-footer" data-bg="#0f1f16">
-    <div class="shell">
+  <footer class="site-footer">
+    <div class="foot-inner">
       <div class="foot-top">
         <a class="brand" href="#top" aria-label="INTEGRAZ"><img src="images/logo-mark.png" alt="" width="36" height="26"><span>INTEGRAZ</span></a>
-        <a href="#top" class="to-top"><span data-i18n="footerTop">Zpět nahoru</span><i class="icon i-arrow-up-right" aria-hidden="true"></i></a>
+        <a href="#top" class="to-top"><span data-i18n="footerTop">Zpět nahoru</span></a>
       </div>
       <div class="foot-main">
-        <p>INTEGRAZ, spol. s r.o. pro ŽV Záhorčí<br>Kyškovice 138, 413 01 · IČO 44568860<br><span data-i18n="groupBadge">Součást skupiny TEXAL</span> · <a href="https://texal.cz/" target="_blank" rel="noopener noreferrer">texal.cz</a></p>
+        <p>INTEGRAZ, spol. s r.o. pro ŽV Záhorčí<br>Kyškovice 138, 413 01<br>IČO 44568860</p>
+        <p><span data-i18n="groupBadge">Součást skupiny TEXAL</span><br><a href="https://texal.cz/" target="_blank" rel="noopener noreferrer">texal.cz</a></p>
         <nav data-aria="footNav" aria-label="Navigace v zápatí">
           <button class="text-btn" type="button" data-policy="legal"><span data-i18n="legal">Právní informace</span></button>
           <button class="text-btn" type="button" data-policy="privacy"><span data-i18n="privacy">Ochrana soukromí</span></button>
@@ -314,7 +300,7 @@
   <script src="vendor/gsap.min.js" defer></script>
   <script src="vendor/ScrollTrigger.min.js" defer></script>
   <script src="vendor/lenis.min.js" defer></script>
-  <script src="content.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="content.js?v=2" defer></script>
+  <script src="script.js?v=2" defer></script>
 </body>
 </html>
