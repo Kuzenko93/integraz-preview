@@ -16,10 +16,9 @@ const CONFIG = {
 // VIDEO: put MP4 paths here, e.g. "videos/hero.mp4". Empty string = the still photo is shown.
 // Tip: H.264 MP4, ~1280x720, 8–15 s loop, no sound, under ~3 MB, plus a poster .jpg with the same name.
 const VIDEOS = {
-  hero: "",   // hero background
-  sales: "",  // "Pro partnery" photo slot
-  pigs: "",   // pig farming panel
-  crops: "",  // crop production panel
+  hero: "videos/hero.mp4",   // hero background — company drone flight over the farm (poster: videos/hero.jpg)
+  pigs: "videos/pigs.mp4",   // pig farming panel — pens with finishing pigs (poster: videos/pigs.jpg)
+  crops: "",                 // crop production panel — no company video yet
 };
 // Show a small "video coming soon" badge where a video slot is still empty (set false before launch).
 const SHOW_VIDEO_PLACEHOLDERS = true;
@@ -105,7 +104,7 @@ const COPY = {
     legalIntro: "Provozovatelem webu je INTEGRAZ, spol. s r.o. pro ŽV Záhorčí, Kyškovice 138, 413 01 Kyškovice, IČO 44568860.",
     close: "Zavřít", notice: "Web si pamatuje jen váš jazyk a zavření tohoto oznámení.", noticeButton: "Rozumím", footerTop: "Zpět nahoru",
     siteNav: "Hlavní navigace", footNav: "Navigace v zápatí", playPhoto: "Spustit pohyb", pausePhoto: "Pozastavit pohyb", videoSoon: "Video připravujeme",
-    heroAlt: "Prasnice se selaty v porodně", sowAlt: "Prasnice kojí selata", pigsAlt: "Prasata ve výkrmu u krmného žlabu", bullsAlt: "Skot na pastvině", broilersAlt: "Brojleři v hale", cropsAlt: "Klasy obilí na poli", machineryAlt: "Zemědělská technika na dvoře farmy", careersAlt: "Pole s osamělým stromem",
+    heroAlt: "Areál farmy INTEGRAZ z dronu", sowAlt: "Prasnice kojí selata", pigsAlt: "Prasata ve výkrmu v kotcích", finishingAlt: "Prasata ve výkrmu u krmného žlabu", bullsAlt: "Skot na pastvině", broilersAlt: "Brojleři v hale", cropsAlt: "Klasy obilí na poli", machineryAlt: "Teleskopický manipulátor a nákladní auto při plnění vaku na farmě", careersAlt: "Pole s osamělým stromem",
   },
   en: {
     title: "INTEGRAZ — Pig farming and agriculture in North Bohemia",
@@ -187,7 +186,7 @@ const COPY = {
     legalIntro: "The website operator is INTEGRAZ, spol. s r.o. pro ŽV Záhorčí, Kyškovice 138, 413 01 Kyškovice, company ID (IČO) 44568860.",
     close: "Close", notice: "This site only remembers your language and that you closed this notice.", noticeButton: "Got it", footerTop: "Back to top",
     siteNav: "Main navigation", footNav: "Footer navigation", playPhoto: "Play motion", pausePhoto: "Pause motion", videoSoon: "Video coming soon",
-    heroAlt: "Sow with piglets in a farrowing pen", sowAlt: "Sow nursing piglets", pigsAlt: "Finishing pigs at a feed trough", bullsAlt: "Cattle on pasture", broilersAlt: "Broilers in a poultry house", cropsAlt: "Ears of grain in a field", machineryAlt: "Farm machinery in the farmyard", careersAlt: "Field with a lone tree",
+    heroAlt: "INTEGRAZ farm site from a drone", sowAlt: "Sow nursing piglets", pigsAlt: "Finishing pigs in pens", finishingAlt: "Finishing pigs at a feed trough", bullsAlt: "Cattle on pasture", broilersAlt: "Broilers in a poultry house", cropsAlt: "Ears of grain in a field", machineryAlt: "Telehandler and truck filling a storage bag at the farm", careersAlt: "Field with a lone tree",
   },
   de: {
     title: "INTEGRAZ — Schweinehaltung und Landwirtschaft in Nordböhmen",
@@ -269,7 +268,7 @@ const COPY = {
     legalIntro: "Betreiber der Website ist INTEGRAZ, spol. s r.o. pro ŽV Záhorčí, Kyškovice 138, 413 01 Kyškovice, IČO 44568860.",
     close: "Schließen", notice: "Diese Website merkt sich nur Ihre Sprache und das Schließen dieses Hinweises.", noticeButton: "Verstanden", footerTop: "Nach oben",
     siteNav: "Hauptnavigation", footNav: "Navigation in der Fußzeile", playPhoto: "Bewegung abspielen", pausePhoto: "Bewegung anhalten", videoSoon: "Video folgt",
-    heroAlt: "Sau mit Ferkeln in der Abferkelbucht", sowAlt: "Sau säugt Ferkel", pigsAlt: "Mastschweine am Futtertrog", bullsAlt: "Rinder auf der Weide", broilersAlt: "Masthähnchen im Stall", cropsAlt: "Getreideähren auf dem Feld", machineryAlt: "Landtechnik auf dem Hof", careersAlt: "Feld mit einzelnem Baum",
+    heroAlt: "Betriebsgelände von INTEGRAZ aus der Drohne", sowAlt: "Sau säugt Ferkel", pigsAlt: "Mastschweine in Buchten", finishingAlt: "Mastschweine am Futtertrog", bullsAlt: "Rinder auf der Weide", broilersAlt: "Masthähnchen im Stall", cropsAlt: "Getreideähren auf dem Feld", machineryAlt: "Teleskoplader und Lkw beim Befüllen eines Schlauchs auf dem Hof", careersAlt: "Feld mit einzelnem Baum",
   },
   nl: {
     title: "INTEGRAZ — Varkenshouderij en landbouw in Noord-Bohemen",
@@ -351,7 +350,7 @@ const COPY = {
     legalIntro: "De beheerder van de website is INTEGRAZ, spol. s r.o. pro ŽV Záhorčí, Kyškovice 138, 413 01 Kyškovice, bedrijfsnummer (IČO) 44568860.",
     close: "Sluiten", notice: "Deze website onthoudt alleen uw taal en dat u deze melding hebt gesloten.", noticeButton: "Begrepen", footerTop: "Terug naar boven",
     siteNav: "Hoofdnavigatie", footNav: "Navigatie in de voettekst", playPhoto: "Beweging afspelen", pausePhoto: "Beweging pauzeren", videoSoon: "Video volgt",
-    heroAlt: "Zeug met biggen in een kraamhok", sowAlt: "Zeug zoogt biggen", pigsAlt: "Vleesvarkens aan de voerbak", bullsAlt: "Runderen op de weide", broilersAlt: "Vleeskuikens in een stal", cropsAlt: "Graanaren op het veld", machineryAlt: "Landbouwmachines op het erf", careersAlt: "Veld met een eenzame boom",
+    heroAlt: "Bedrijfsterrein van INTEGRAZ vanuit een drone", sowAlt: "Zeug zoogt biggen", pigsAlt: "Vleesvarkens in hokken", finishingAlt: "Vleesvarkens aan de voerbak", bullsAlt: "Runderen op de weide", broilersAlt: "Vleeskuikens in een stal", cropsAlt: "Graanaren op het veld", machineryAlt: "Verreiker en vrachtwagen vullen een opslagslurf op het erf", careersAlt: "Veld met een eenzame boom",
   },
   uk: {
     title: "INTEGRAZ — Свинарство та сільське господарство в Північній Чехії",
@@ -433,7 +432,7 @@ const COPY = {
     legalIntro: "Оператор сайту — INTEGRAZ, spol. s r.o. pro ŽV Záhorčí, Kyškovice 138, 413 01 Kyškovice, IČO 44568860.",
     close: "Закрити", notice: "Сайт запам’ятовує лише вашу мову і те, що ви закрили це повідомлення.", noticeButton: "Зрозуміло", footerTop: "Нагору",
     siteNav: "Головна навігація", footNav: "Навігація в нижній частині сторінки", playPhoto: "Увімкнути рух", pausePhoto: "Призупинити рух", videoSoon: "Відео готується",
-    heroAlt: "Свиноматка з поросятами в станку для опоросу", sowAlt: "Свиноматка годує поросят", pigsAlt: "Свині на відгодівлі біля годівниці", bullsAlt: "Велика рогата худоба на пасовищі", broilersAlt: "Бройлери в пташнику", cropsAlt: "Колоски зернових у полі", machineryAlt: "Сільськогосподарська техніка на подвір’ї ферми", careersAlt: "Поле з самотнім деревом",
+    heroAlt: "Територія ферми INTEGRAZ з дрона", sowAlt: "Свиноматка годує поросят", pigsAlt: "Свині на відгодівлі в станках", finishingAlt: "Свині на відгодівлі біля годівниці", bullsAlt: "Велика рогата худоба на пасовищі", broilersAlt: "Бройлери в пташнику", cropsAlt: "Колоски зернових у полі", machineryAlt: "Телескопічний навантажувач і вантажівка заповнюють рукав на фермі", careersAlt: "Поле з самотнім деревом",
   },
   pl: {
     title: "INTEGRAZ — Chów świń i rolnictwo w północnych Czechach",
@@ -515,6 +514,6 @@ const COPY = {
     legalIntro: "Operatorem strony jest INTEGRAZ, spol. s r.o. pro ŽV Záhorčí, Kyškovice 138, 413 01 Kyškovice, IČO 44568860.",
     close: "Zamknij", notice: "Strona zapamiętuje tylko Twój język i zamknięcie tego komunikatu.", noticeButton: "Rozumiem", footerTop: "Do góry",
     siteNav: "Główna nawigacja", footNav: "Nawigacja w stopce", playPhoto: "Włącz ruch", pausePhoto: "Wstrzymaj ruch", videoSoon: "Wideo w przygotowaniu",
-    heroAlt: "Locha z prosiętami w kojcu porodowym", sowAlt: "Locha karmi prosięta", pigsAlt: "Tuczniki przy korycie", bullsAlt: "Bydło na pastwisku", broilersAlt: "Brojlery w kurniku", cropsAlt: "Kłosy zbóż na polu", machineryAlt: "Maszyny rolnicze na podwórzu gospodarstwa", careersAlt: "Pole z samotnym drzewem",
+    heroAlt: "Teren gospodarstwa INTEGRAZ z drona", sowAlt: "Locha karmi prosięta", pigsAlt: "Tuczniki w kojcach", finishingAlt: "Tuczniki przy korycie", bullsAlt: "Bydło na pastwisku", broilersAlt: "Brojlery w kurniku", cropsAlt: "Kłosy zbóż na polu", machineryAlt: "Ładowarka teleskopowa i ciężarówka napełniają rękaw w gospodarstwie", careersAlt: "Pole z samotnym drzewem",
   },
 };

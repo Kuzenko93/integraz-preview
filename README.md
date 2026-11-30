@@ -1,4 +1,4 @@
-# INTEGRAZ — animated website (static), v3 "Ploughed field"
+# INTEGRAZ — animated website (static), v4 "Ploughed field"
 
 Plain static files: `index.html`, `styles.css`, `script.js`, `content.js`, `/images`, `/fonts`, `/icons`, `/vendor`
 (GSAP 3.12.5, ScrollTrigger, Lenis 1.1.13 — local copies, no build step, works offline).
@@ -39,11 +39,15 @@ Colours: top of `styles.css` (`:root`). Headline size per language: `--fit` in `
 3. Set `SHOW_VIDEO_PLACEHOLDERS = false` before launch (hides the "Video připravujeme" badges).
 
 ## Photos
-Draft photos (from the ChatGPT draft, to be replaced by company photos with the same file names, .webp + .jpg):
-hero.* (aerial field), sow.* (= copy of the draft piglets photo, slot for the real sow-and-piglets photo), pigs.*, crops.*, broilers.*, bulls.*, machinery.*, careers.*.
+Company media (30 Nov 2026, originals in /workspace/integraz-media):
+- `videos/hero.mp4` (+ `hero.jpg` poster, `images/hero.*` fallback) — drone flight over the farm, 14 s cut from video1 (6–20 s), 848×478, no audio.
+- `videos/pigs.mp4` (+ `pigs.jpg`, `images/pigs.*`) — pens with finishing pigs, 11 s cut from video2 (26–37 s), 1024×576, no audio.
+- `images/sow.*` — sow nursing piglets ("Pro partnery"). `images/finishing.*` — finishing pigs at the trough (mission/vision).
+- `images/machinery.*` — telehandler and truck in the yard; the licence plate on the telehandler is pixelated.
+Remaining draft photos (replace with company photos, same names): crops.*, broilers.*, bulls.*, careers.*.
 
 ## Cache
-After editing CSS/JS bump `?v=3` in `index.html` so phones load the new files.
+After editing CSS/JS bump `?v=4` in `index.html` so phones load the new files.
 
 ## Free hosting
 GitHub repo + Cloudflare Pages (or Netlify): no build step, output directory = root. Domain: integraz.net.

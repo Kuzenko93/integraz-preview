@@ -278,13 +278,13 @@ function initMotion() {
   /* ---- The one orchestrated moment: the field is ploughed, the parcel opens, the headline is cut in ---- */
   const furrows = gsap.utils.toArray(".furrows path");
   for (const p of furrows) { const len = p.getTotalLength(); gsap.set(p, { strokeDasharray: len, strokeDashoffset: len }); }
-  const parcelFrom = isMobile ? "polygon(50% 0%, 50% 0%, 50% 100%, 50% 100%)" : "polygon(62% 0%, 62% 0%, 58% 100%, 58% 100%)";
-  const parcelTo = isMobile ? "polygon(0% 0%, 100% 0%, 100% 88%, 0% 100%)" : "polygon(14% 0%, 100% 0%, 100% 100%, 0% 100%)";
+  const parcelFrom = "polygon(54% 0%, 54% 0%, 46% 100%, 46% 100%)";
+  const parcelTo = "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)";
   const intro = gsap.timeline({ defaults: { ease: "expo.out" }, delay: 0.1 });
   intro
     .to(furrows, { strokeDashoffset: 0, duration: 1.6, ease: "power2.inOut", stagger: { each: 0.025, from: "start" } }, 0)
     .fromTo(".hero-parcel", { clipPath: parcelFrom }, { clipPath: parcelTo, duration: 1.5, ease: "expo.inOut" }, 0.15)
-    .from(".kenburns", { scale: 1.3, duration: 2.4 }, 0.15)
+    .from(".hero-parcel > picture, .hero-parcel > video", { scale: 1.3, duration: 2.4 }, 0.15)
     .from(".site-header .mast", { yPercent: -100, opacity: 0, duration: 1 }, 0.5);
   document.querySelectorAll("#hero-title .line").forEach((line, i) => {
     const ink = line.querySelector(".ink"), blade = line.querySelector(".blade");
