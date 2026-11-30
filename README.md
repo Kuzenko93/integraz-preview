@@ -1,4 +1,4 @@
-# INTEGRAZ — animated website (static), v2 "Ploughed field"
+# INTEGRAZ — animated website (static), v3 "Ploughed field"
 
 Plain static files: `index.html`, `styles.css`, `script.js`, `content.js`, `/images`, `/fonts`, `/icons`, `/vendor`
 (GSAP 3.12.5, ScrollTrigger, Lenis 1.1.13 — local copies, no build step, works offline).
@@ -21,21 +21,29 @@ crop-row marquee reacting to scroll speed; pinned horizontal timeline (desktop) 
 pinned full-screen divisions sequence with a legend; INTEGRAZ + TEXAL names sliding together; footer wordmark rise.
 Lenis smooth scroll only for mouse wheel; phones keep native touch scrolling.
 
-## Edit texts
-All texts (CZ default, EN, DE) are in `content.js` → `COPY`. Placeholders in [brackets] still need real content.
-Phone / e-mail: `CONFIG.email`, `CONFIG.phone` in `content.js`. Colours: top of `styles.css` (`:root`).
+## Edit texts and languages
+All texts are in `content.js` → `COPY`, six languages: `cs` (default), `en`, `de`, `uk`, `nl`, `pl`.
+The Czech texts are the owner's final copy (30 Nov 2026). **EN/DE/UK/NL/PL are translations and need a check by a native speaker before launch.**
+Values: `valueItems: [{ name, text }]`. Vacancies: `openPositions: [{ title, location }]`. Placeholders in [brackets] still need real content (vacancies, privacy contact).
+Phone / e-mail: `CONFIG.email`, `CONFIG.phone` in `content.js` — the rows appear on the page only when filled in.
+Contact form: no backend yet. Without an e-mail it lets the visitor download a draft; with `CONFIG.email` it opens a mail draft; `CONFIG.contactEndpoint` is for a future server endpoint.
+Language switch: header dropdown (all six), footer row. `?lang=uk` etc. in the URL also works.
+Fonts: Archivo (Latin incl. Czech/Polish/German) + Unbounded (Cyrillic headings for Ukrainian) + Source Serif 4 (Latin + Cyrillic text), all self-hosted in `/fonts`.
+Colours: top of `styles.css` (`:root`). Headline size per language: `--fit` in `styles.css`.
 
 ## Add videos (film material)
-1. Put MP4 files in a new folder `videos/` (H.264, 1920×1080, 8–15 s loop, no sound, ideally < 6 MB).
+0. `tools/process-media.sh video IN.mp4 videos/hero` makes a web-size MP4 (720p, CRF 28, no audio) + poster `videos/hero.jpg`;
+   `tools/process-media.sh photo IN.jpg images/sow` makes .jpg + .webp.
+1. Put MP4 files in `videos/` (H.264, ~720p, 8–15 s loop, no sound, ideally < 3 MB) with a poster .jpg of the same name.
 2. In `content.js` fill `VIDEOS`, e.g. `hero: "videos/hero.mp4"`, `sales: "videos/pigs.mp4"`, `pigs: "videos/pigs.mp4"`, `crops: "videos/crops.mp4"`.
 3. Set `SHOW_VIDEO_PLACEHOLDERS = false` before launch (hides the "Video připravujeme" badges).
 
 ## Photos
-Current photos come from the ChatGPT draft — replace them with licensed company photos (same file names in `/images`, .webp + .jpg).
-The figure "≈3 000 ha" is marked in `index.html` for verification with the company.
+Draft photos (from the ChatGPT draft, to be replaced by company photos with the same file names, .webp + .jpg):
+hero.* (aerial field), sow.* (= copy of the draft piglets photo, slot for the real sow-and-piglets photo), pigs.*, crops.*, broilers.*, bulls.*, machinery.*, careers.*.
 
 ## Cache
-After editing CSS/JS bump `?v=2` in `index.html` so phones load the new files.
+After editing CSS/JS bump `?v=3` in `index.html` so phones load the new files.
 
 ## Free hosting
 GitHub repo + Cloudflare Pages (or Netlify): no build step, output directory = root. Domain: integraz.net.

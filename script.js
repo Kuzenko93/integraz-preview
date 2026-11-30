@@ -6,6 +6,9 @@ const LOCALES = {
   cs: { code: "CZ", og: "cs_CZ" },
   en: { code: "EN", og: "en_GB" },
   de: { code: "DE", og: "de_DE" },
+  uk: { code: "UK", og: "uk_UA" },
+  nl: { code: "NL", og: "nl_NL" },
+  pl: { code: "PL", og: "pl_PL" },
 };
 const preferenceKey = "integraz.language";
 const noticeKey = "integraz.notice";
@@ -40,19 +43,35 @@ let policy = "";
 /* ---------- video slots ---------- */
 function setupVideos() {
   const sources = typeof VIDEOS === "object" ? VIDEOS : {};
+  // Below-the-fold videos load only when they come near the screen and pause when they leave it.
+  const io = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const v = e.target;
+      if (e.isIntersecting) {
+        if (!v.src) { v.src = v.dataset.src; v.load(); }
+        if (!reduceMotion && !hero.classList.contains("is-paused")) v.play().catch(() => {});
+      } else if (v.src) v.pause();
+    }
+  }, { rootMargin: "200px 0px" }) : null;
   for (const slot of document.querySelectorAll("[data-video-slot]")) {
     const src = String(sources[slot.dataset.videoSlot] || "").trim();
     if (src) {
-      const img = slot.querySelector("img");
+      const isHero = slot.classList.contains("hero-parcel");
       const video = document.createElement("video");
-      Object.assign(video, { muted: true, loop: true, playsInline: true, autoplay: !reduceMotion, preload: "metadata" });
-      video.setAttribute("muted", "");
-      video.setAttribute("playsinline", "");
-      video.setAttribute("aria-hidden", "true");
-      if (img) video.poster = img.currentSrc || img.src;
-      video.src = src;
-      video.addEventListener("loadeddata", () => slot.classList.add("has-video"));
+      video.muted = true; video.loop = true; video.playsInline = true;
+      video.setAttribute("muted", ""); video.setAttribute("playsinline", ""); video.setAttribute("aria-hidden", "true");
+      video.poster = src.replace(/\.mp4$/i, ".jpg");
+      video.preload = isHero ? "auto" : "none";
+      video.addEventListener("playing", () => slot.classList.add("has-video"));
+      if (isHero || !io) {
+        video.autoplay = !reduceMotion;
+        video.src = src;
+      } else {
+        video.dataset.src = src;
+        io.observe(video);
+      }
       slot.append(video);
+      slot.classList.add("has-video-slot");
     } else if (typeof SHOW_VIDEO_PLACEHOLDERS !== "undefined" && SHOW_VIDEO_PLACEHOLDERS) {
       const badge = document.createElement("span");
       badge.className = "video-badge";
@@ -86,14 +105,19 @@ function refreshPolicy() {
   extra.textContent = policy === "privacy" ? copy.privacyPending : "";
 }
 function formatMetric(element, value) {
-  const isYear = element.dataset.count === "1992";
+  const isYear = element.hasAttribute("data-year");
   return new Intl.NumberFormat(getLang(), { useGrouping: !isYear }).format(value);
 }
 function renderLists(copy) {
   const values = document.getElementById("company-values");
-  values.replaceChildren(...copy.valueItems.map((t) => Object.assign(document.createElement("li"), { textContent: t })));
-  values.hidden = !copy.valueItems.length;
-  document.getElementById("values-pending").hidden = Boolean(copy.valueItems.length);
+  values.replaceChildren(...copy.valueItems.map((v) => {
+    const li = document.createElement("li");
+    const name = document.createElement("h3");
+    name.textContent = typeof v === "string" ? v : v.name;
+    li.append(name);
+    if (v.text) li.append(Object.assign(document.createElement("p"), { textContent: v.text }));
+    return li;
+  }));
   const vacancies = document.getElementById("vacancy-list");
   vacancies.replaceChildren(...copy.openPositions.map((p) => Object.assign(document.createElement("li"), { textContent: [p.title, p.location].filter(Boolean).join(" · ") })));
   vacancies.hidden = !copy.openPositions.length;
@@ -119,6 +143,7 @@ function applyLanguage(locale) {
   for (const el of document.querySelectorAll("[data-aria]")) if (copy[el.dataset.aria]) el.setAttribute("aria-label", copy[el.dataset.aria]);
   for (const img of document.querySelectorAll("[data-alt]")) img.alt = copy[img.dataset.alt];
   for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === locale));
+  for (const c of document.querySelectorAll("[data-lang-current]")) c.textContent = LOCALES[locale].code;
   if (countersDone) for (const m of document.querySelectorAll("[data-count]")) m.textContent = formatMetric(m, Number(m.dataset.count));
   renderLists(copy);
   updateMotion();
@@ -129,6 +154,7 @@ function applyLanguage(locale) {
 for (const button of document.querySelectorAll("[data-lang]")) {
   button.addEventListener("click", () => {
     const locale = button.dataset.lang;
+    setLangMenu(false);
     writePreference(preferenceKey, locale);
     if (/^https?:$/.test(location.protocol)) {
       const url = new URL(location.href);
@@ -141,6 +167,16 @@ for (const button of document.querySelectorAll("[data-lang]")) {
 }
 
 /* ---------- UI ---------- */
+const langMenu = document.querySelector("[data-lang-menu]");
+const langToggle = langMenu.querySelector(".lang-current");
+const langList = langMenu.querySelector(".lang-list");
+function setLangMenu(open) {
+  langList.hidden = !open;
+  langToggle.setAttribute("aria-expanded", String(open));
+}
+langToggle.addEventListener("click", (e) => { e.stopPropagation(); setLangMenu(langList.hidden); });
+document.addEventListener("click", (e) => { if (!langList.hidden && !e.target.closest("[data-lang-menu]")) setLangMenu(false); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !langList.hidden) { setLangMenu(false); langToggle.focus(); } });
 menuButton.addEventListener("click", () => setMenu(mobileNav.hidden));
 mobileNav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
 document.addEventListener("click", (e) => { if (!mobileNav.hidden && !e.target.closest(".site-header")) setMenu(false); });
@@ -283,13 +319,13 @@ function initMotion() {
     onEnter: () => {
       metrics.forEach((el, i) => {
         const end = Number(el.dataset.count);
-        const obj = { v: end === 1992 ? 1900 : 0 };
+        const obj = { v: el.hasAttribute("data-year") ? 1900 : 0 };
         gsap.to(obj, { v: end, duration: 2, delay: i * 0.12, ease: "power3.out", onUpdate: () => (el.textContent = formatMetric(el, Math.round(obj.v))), onComplete: () => (countersDone = true) });
       });
       gsap.fromTo(".register-row", { "--rule": 0 }, { "--rule": 1, duration: 1.4, ease: "expo.inOut" });
     },
   });
-  metrics.forEach((el) => (el.textContent = formatMetric(el, el.dataset.count === "1992" ? 1900 : 0)));
+  metrics.forEach((el) => (el.textContent = formatMetric(el, el.hasAttribute("data-year") ? 1900 : 0)));
 
   /* Crop rows: endless, speeds up with scroll velocity. */
   const rows = gsap.to(".rows-track", { xPercent: -50, duration: 40, ease: "none", repeat: -1 });
@@ -360,9 +396,6 @@ function initMotion() {
   });
   divTl.to({}, { duration: 0.5 }); // hold the last panel before unpinning
 
-  /* Group: the two names slide together as the section scrolls in. */
-  gsap.fromTo(".group-pair span:first-child", { xPercent: -14 }, { xPercent: 0, ease: "none", scrollTrigger: { trigger: ".group", start: "top bottom", end: "top 55%", scrub: true } });
-  gsap.fromTo(".group-pair span:last-child", { xPercent: 14 }, { xPercent: 0, ease: "none", scrollTrigger: { trigger: ".group", start: "top bottom", end: "top 55%", scrub: true } });
 
   /* Footer wordmark rises letter by letter with the last scroll. */
   const wm = document.querySelector(".wordmark span");
@@ -404,7 +437,9 @@ function setupContact() {
     const link = document.createElement("a");
     link.href = href;
     link.textContent = label;
-    document.getElementById(containerId).replaceChildren(link);
+    const target = document.getElementById(containerId);
+    target.replaceChildren(link);
+    target.parentElement.hidden = false;
   }
   if (hasRecipient) directoryLink("ct-email", "mailto:" + recipient, recipient);
   if (/^\+?[\d\s().-]{6,25}$/.test(phone))
