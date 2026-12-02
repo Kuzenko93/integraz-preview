@@ -1,4 +1,4 @@
-/* INTEGRAZ preview v5 — all texts, 6 languages (cs default). Mission/vision/values = owner-approved copy from v3 (30 Nov 2026). */
+/* INTEGRAZ preview v6 — texts in 6 languages (cs default). Mission/vision/values = owner-approved copy (v3, 30 Nov 2026). */
 window.I18N={
  "cs": {
   "title": "INTEGRAZ — Chov prasat a zemědělství v severních Čechách",
@@ -97,7 +97,15 @@ window.I18N={
   "contactLead": "Sídlo společnosti a fakturační údaje.",
   "company": "INTEGRAZ, spol. s r.o. pro ŽV Záhorčí",
   "openMap": "Otevřít v mapě",
-  "rights": "Všechna práva vyhrazena."
+  "rights": "Všechna práva vyhrazena.",
+  "credit": "Foto",
+  "menuLbl": "Menu",
+  "langLbl": "Jazyk",
+  "heroLoc": "Severní Čechy · od roku 1992",
+  "cropsDesc": "Pěstujeme polní plodiny a zajišťujeme práce od přípravy půdy po sklizeň.",
+  "pigsDesc": "Chováme prasnice a zajišťujeme odchov selat i výkrm prasat.",
+  "bullsDesc": "V rámci skupiny pečujeme o býky po celé období výkrmu.",
+  "broilersDesc": "V Kyškovicích se věnujeme výkrmu kuřecích brojlerů."
  },
  "en": {
   "title": "INTEGRAZ — Pig farming and agriculture in North Bohemia",
@@ -196,7 +204,15 @@ window.I18N={
   "contactLead": "Registered office and company details.",
   "company": "INTEGRAZ, spol. s r.o. pro ŽV Záhorčí",
   "openMap": "Open in map",
-  "rights": "All rights reserved."
+  "rights": "All rights reserved.",
+  "credit": "Photos",
+  "menuLbl": "Menu",
+  "langLbl": "Language",
+  "heroLoc": "North Bohemia · since 1992",
+  "cropsDesc": "We grow field crops and handle all the work from soil preparation to harvest.",
+  "pigsDesc": "We keep sows and take care of piglet rearing and pig finishing.",
+  "bullsDesc": "Within our group we care for young bulls throughout the finishing period.",
+  "broilersDesc": "In Kyškovice we raise broiler chickens."
  },
  "de": {
   "title": "INTEGRAZ — Schweinehaltung und Landwirtschaft in Nordböhmen",
@@ -295,7 +311,15 @@ window.I18N={
   "contactLead": "Firmensitz und Unternehmensdaten.",
   "company": "INTEGRAZ, spol. s r.o. pro ŽV Záhorčí",
   "openMap": "In Karte öffnen",
-  "rights": "Alle Rechte vorbehalten."
+  "rights": "Alle Rechte vorbehalten.",
+  "credit": "Fotos",
+  "menuLbl": "Menü",
+  "langLbl": "Sprache",
+  "heroLoc": "Nordböhmen · seit 1992",
+  "cropsDesc": "Wir bauen Feldfrüchte an und übernehmen alle Arbeiten von der Bodenvorbereitung bis zur Ernte.",
+  "pigsDesc": "Wir halten Sauen und kümmern uns um die Ferkelaufzucht und die Schweinemast.",
+  "bullsDesc": "Innerhalb der Gruppe betreuen wir Bullen während der gesamten Mastzeit.",
+  "broilersDesc": "In Kyškovice widmen wir uns der Mast von Masthähnchen."
  },
  "nl": {
   "title": "INTEGRAZ — Varkenshouderij en landbouw in Noord-Bohemen",
@@ -394,7 +418,15 @@ window.I18N={
   "contactLead": "Statutaire zetel en bedrijfsgegevens.",
   "company": "INTEGRAZ, spol. s r.o. pro ŽV Záhorčí",
   "openMap": "Openen in kaart",
-  "rights": "Alle rechten voorbehouden."
+  "rights": "Alle rechten voorbehouden.",
+  "credit": "Foto’s",
+  "menuLbl": "Menu",
+  "langLbl": "Taal",
+  "heroLoc": "Noord-Bohemen · sinds 1992",
+  "cropsDesc": "We telen akkergewassen en verzorgen het werk van grondbewerking tot oogst.",
+  "pigsDesc": "We houden zeugen en zorgen voor de opfok van biggen en het mesten van varkens.",
+  "bullsDesc": "Binnen de groep zorgen we voor stieren gedurende de hele mestperiode.",
+  "broilersDesc": "In Kyškovice mesten we vleeskuikens."
  },
  "pl": {
   "title": "INTEGRAZ — Chów świń i rolnictwo w północnych Czechach",
@@ -493,7 +525,15 @@ window.I18N={
   "contactLead": "Siedziba spółki i dane rejestrowe.",
   "company": "INTEGRAZ, spol. s r.o. pro ŽV Záhorčí",
   "openMap": "Otwórz na mapie",
-  "rights": "Wszelkie prawa zastrzeżone."
+  "rights": "Wszelkie prawa zastrzeżone.",
+  "credit": "Zdjęcia",
+  "menuLbl": "Menu",
+  "langLbl": "Język",
+  "heroLoc": "Czechy Północne · od 1992 roku",
+  "cropsDesc": "Uprawiamy rośliny polowe i wykonujemy prace od przygotowania gleby po zbiory.",
+  "pigsDesc": "Utrzymujemy lochy oraz prowadzimy odchów prosiąt i tucz świń.",
+  "bullsDesc": "W ramach grupy opiekujemy się bykami przez cały okres tuczu.",
+  "broilersDesc": "W Kyškovicach zajmujemy się tuczem kurcząt brojlerów."
  },
  "uk": {
   "title": "INTEGRAZ — Свинарство та сільське господарство в Північній Чехії",
@@ -592,6 +632,14 @@ window.I18N={
   "contactLead": "Юридична адреса та реквізити компанії.",
   "company": "INTEGRAZ, spol. s r.o. pro ŽV Záhorčí",
   "openMap": "Відкрити на мапі",
-  "rights": "Усі права захищені."
+  "rights": "Усі права захищені.",
+  "credit": "Фото",
+  "menuLbl": "Меню",
+  "langLbl": "Мова",
+  "heroLoc": "Північна Чехія · з 1992 року",
+  "cropsDesc": "Ми вирощуємо польові культури й виконуємо роботи від підготовки ґрунту до збирання врожаю.",
+  "pigsDesc": "Ми утримуємо свиноматок і забезпечуємо дорощування поросят та відгодівлю свиней.",
+  "bullsDesc": "У межах групи ми доглядаємо за бугаями протягом усього періоду відгодівлі.",
+  "broilersDesc": "У Кишковицях ми займаємося відгодівлею курчат-бройлерів."
  }
 };

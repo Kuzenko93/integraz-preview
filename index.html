@@ -3,155 +3,165 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#123a26">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16301f">
 <title>INTEGRAZ — Professionals in nature</title>
 <meta name="description" content="">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="preload" href="media/hero-poster.jpg" as="image">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="preload" href="fonts/serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip"></a>
+
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
-    <a class="brand" href="#top" aria-label="INTEGRAZ"><img src="images/logo-mark.png" alt="" width="36" height="26"><span>INTEGRAZ</span></a>
-    <nav class="nav" id="nav" aria-label="Menu">
+    <a class="brand" href="#top"><img src="images/logo-mark.png" alt="" width="36" height="26"><span>INTEGRAZ</span></a>
+    <nav class="nav" id="nav" data-i18n-aria="menuLbl">
+      <a href="#sectors" data-i18n="navDivisions"></a>
       <a href="#about" data-i18n="navAbout"></a>
-      <a href="#divisions" data-i18n="navDivisions"></a>
       <a href="#mission" data-i18n="navValues"></a>
       <a href="#sales" data-i18n="navSales"></a>
       <a href="#contact" data-i18n="navContact"></a>
     </nav>
-    <div class="tools">
-      <div class="langs" role="group" aria-label="Language">
-        <button type="button" data-lang="cs">CS</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="de">DE</button><button type="button" data-lang="nl">NL</button><button type="button" data-lang="pl">PL</button><button type="button" data-lang="uk">UK</button>
-      </div>
-      <button class="burger" type="button" id="burger" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+    <div class="lang" id="lang">
+      <button type="button" class="lang-btn" id="langBtn" aria-haspopup="listbox" aria-expanded="false" aria-controls="langList"><span id="langCur">CS</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
+      <ul class="lang-list" id="langList" role="listbox" hidden>
+        <li><button type="button" role="option" data-lang="cs"><b>CS</b>Čeština</button></li>
+        <li><button type="button" role="option" data-lang="en"><b>EN</b>English</button></li>
+        <li><button type="button" role="option" data-lang="de"><b>DE</b>Deutsch</button></li>
+        <li><button type="button" role="option" data-lang="nl"><b>NL</b>Nederlands</button></li>
+        <li><button type="button" role="option" data-lang="pl"><b>PL</b>Polski</button></li>
+        <li><button type="button" role="option" data-lang="uk"><b>UK</b>Українська</button></li>
+      </ul>
     </div>
+    <button class="burger" type="button" id="burger" aria-controls="nav" aria-expanded="false" data-i18n-aria="menuLbl"><span></span><span></span></button>
   </div>
 </header>
 
 <main id="main">
-<section class="hero" id="top">
-  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-hidden="true">
-    <source src="media/hero-flyover.mp4" type="video/mp4">
-  </video>
-  <div class="hero-shade"></div>
-  <div class="wrap hero-in">
-    <p class="kicker" data-i18n="kicker"></p>
-    <h1 class="slogan">Professionals in&nbsp;nature</h1>
-    <p class="hero-intro" data-i18n="heroIntro"></p>
-    <div class="hero-cta">
-      <a class="btn btn-light" href="#divisions" data-i18n="ctaWork"></a>
-      <a class="btn btn-ghost" href="#sales" data-i18n="ctaSales"></a>
+  <section class="hero" id="top">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="media/hero-poster.jpg" aria-hidden="true">
+      <source src="media/hero-flyover.mp4" type="video/mp4">
+    </video>
+    <div class="hero-shade"></div>
+    <div class="wrap hero-in">
+      <h1 class="slogan"><span>Professionals</span> <span>in nature</span></h1>
+      <div class="hero-foot">
+        <p class="hero-intro" data-i18n="heroIntro"></p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#sales" data-i18n="ctaSales"></a>
+          <a class="btn btn-quiet" href="#sectors" data-i18n="ctaWork"></a>
+        </div>
+      </div>
     </div>
-  </div>
-  <a class="scroll-cue" href="#divisions" aria-hidden="true" tabindex="-1"></a>
-</section>
+  </section>
 
-<section class="sec divisions" id="divisions">
-  <div class="wrap">
-    <p class="eyebrow">INTEGRAZ</p>
-    <h2 data-i18n="divTitle"></h2>
-    <p class="lead" data-i18n="divLead"></p>
-    <div class="cards">
-      <article class="card"><span class="ico" aria-hidden="true">
-        <svg viewBox="0 0 48 48"><path d="M24 42V18M24 26c-6 0-10-4-10-10 6 0 10 4 10 10zm0 0c6 0 10-4 10-10-6 0-10 4-10 10zm0 8c-5 0-8-3-8-8 5 0 8 3 8 8zm0 0c5 0 8-3 8-8-5 0-8 3-8 8z"/></svg></span>
-        <h3 data-i18n="crops"></h3><p class="stat" data-i18n="cropsStat"></p><p class="stat-l" data-i18n="cropsText"></p></article>
-      <article class="card"><span class="ico" aria-hidden="true">
-        <svg viewBox="0 0 48 48"><path d="M10 26c0-7 6-12 14-12s14 5 14 12-6 11-14 11-14-4-14-11zM14 16l-3-5 7 3M34 16l3-5-7 3M20 30h8M21 30v2M27 30v2M18 24h.01M30 24h.01"/></svg></span>
-        <h3 data-i18n="pigs"></h3><ul class="stat-list" data-i18n-list="pigsStats"></ul></article>
-      <article class="card"><span class="ico" aria-hidden="true">
-        <svg viewBox="0 0 48 48"><path d="M12 14c-3 0-5-2-5-5M36 14c3 0 5-2 5-5M12 14h24l-3 6v10c0 5-4 9-9 9s-9-4-9-9V20zM20 32h8M18 23h.01M30 23h.01"/></svg></span>
-        <h3 data-i18n="bulls"></h3><p class="stat" data-i18n="bullsStat"></p><p class="stat-l" data-i18n="bullsText"></p></article>
-      <article class="card"><span class="ico" aria-hidden="true">
-        <svg viewBox="0 0 48 48"><path d="M16 22c0-6 4-10 9-10s8 4 8 8l6 2-6 3c0 8-5 13-11 13-5 0-9-4-9-9 0-3 1-5 3-7zM22 40v4M28 40v4M24 8c1-2 3-3 5-2M28 19h.01"/></svg></span>
-        <h3 data-i18n="broilers"></h3><p class="stat" data-i18n="broilersStat"></p><p class="stat-l" data-i18n="broilersText"></p></article>
+  <section class="sectors" id="sectors">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="divTitle"></h2>
+        <p class="lead" data-i18n="divLead"></p>
+      </div>
+      <div class="sector-grid">
+        <article class="sector">
+          <figure><img src="images/sector-crops.jpg" alt="" data-i18n-alt="crops" width="2000" height="1500" loading="lazy" decoding="async"></figure>
+          <div class="sector-body"><h3 data-i18n="crops"></h3><p class="fig"><strong data-i18n="cropsStat"></strong> <span data-i18n="cropsText"></span></p><p class="desc" data-i18n="cropsDesc"></p></div>
+        </article>
+        <article class="sector">
+          <figure><img src="images/sector-pigs.jpg" alt="" data-i18n-alt="pigs" width="2000" height="1500" loading="lazy" decoding="async"></figure>
+          <div class="sector-body"><h3 data-i18n="pigs"></h3><p class="fig fig-list" data-i18n-join="pigsStats"></p><p class="desc" data-i18n="pigsDesc"></p></div>
+        </article>
+        <article class="sector">
+          <figure><img src="images/sector-bulls.jpg" alt="" data-i18n-alt="bulls" width="2000" height="1500" loading="lazy" decoding="async"></figure>
+          <div class="sector-body"><h3 data-i18n="bulls"></h3><p class="fig"><strong data-i18n="bullsStat"></strong> <span data-i18n="bullsText"></span></p><p class="desc" data-i18n="bullsDesc"></p></div>
+        </article>
+        <article class="sector">
+          <figure><img src="images/sector-broilers.jpg" alt="" data-i18n-alt="broilers" width="2000" height="1500" loading="lazy" decoding="async"></figure>
+          <div class="sector-body"><h3 data-i18n="broilers"></h3><p class="fig"><strong data-i18n="broilersStat"></strong> <span data-i18n="broilersText"></span></p><p class="desc" data-i18n="broilersDesc"></p></div>
+        </article>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="sec about" id="about">
-  <div class="wrap split">
-    <div>
-      <p class="eyebrow">1992 — 2026</p>
-      <h2 data-i18n="rootsTitle"></h2>
-      <p class="lead" data-i18n="rootsIntro"></p>
-      <ol class="timeline">
-        <li><b>1992</b><span data-i18n="t1992"></span></li>
-        <li><b>2016</b><span data-i18n="t2016"></span></li>
-        <li><b>2024</b><span data-i18n="t2024"></span></li>
+  <section class="sales" id="sales">
+    <div class="wrap sales-in">
+      <h2 data-i18n="salesTitle"></h2>
+      <div>
+        <p class="lead" data-i18n="salesLead"></p>
+        <ul class="sales-list">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span data-i18n="sale1"></span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg><span data-i18n="sale2"></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="rootsTitle"></h2>
+        <p class="lead" data-i18n="rootsIntro"></p>
+      </div>
+      <ol class="years">
+        <li><span class="yr">1992</span><p data-i18n="t1992"></p></li>
+        <li><span class="yr">2016</span><p data-i18n="t2016"></p></li>
+        <li><span class="yr">2024</span><p data-i18n="t2024"></p></li>
       </ol>
     </div>
-    <figure class="photo photo-tall"><img src="images/farm-aerial.jpg" data-i18n-alt="farmAlt" alt="" width="1280" height="576" loading="lazy"></figure>
-  </div>
-</section>
+  </section>
 
-<section class="sec mission" id="mission">
-  <div class="wrap">
-    <div class="mv">
-      <div><p class="eyebrow light" data-i18n="missionTitle"></p><p class="mv-text" data-i18n="missionText"></p></div>
-      <div><p class="eyebrow light" data-i18n="visionTitle"></p><p class="mv-text" data-i18n="visionText"></p></div>
+  <section class="mission" id="mission">
+    <div class="wrap">
+      <div class="mv">
+        <div><h2 data-i18n="missionTitle"></h2><p data-i18n="missionText"></p></div>
+        <div><h2 data-i18n="visionTitle"></h2><p data-i18n="visionText"></p></div>
+      </div>
+      <div class="values-wrap">
+        <h2 data-i18n="valuesTitle"></h2>
+        <dl class="values" id="values"></dl>
+      </div>
     </div>
-    <h2 class="values-h" data-i18n="valuesTitle"></h2>
-    <ul class="values" id="values"></ul>
-  </div>
-</section>
+  </section>
 
-<section class="band" aria-hidden="true">
-  <div class="band-img"><img src="images/field.jpg" data-i18n-alt="fieldAlt" alt="" width="1280" height="576" loading="lazy"></div>
-  <div class="band-img"><img src="images/machinery.jpg" data-i18n-alt="machAlt" alt="" width="1600" height="1200" loading="lazy"></div>
-  <div class="band-img"><img src="images/hero.jpg" data-i18n-alt="farmAlt" alt="" width="848" height="478" loading="lazy"></div>
-</section>
-
-<section class="sec sales" id="sales">
-  <div class="wrap sales-in">
-    <div>
-      <p class="eyebrow">TN70 × Tempo</p>
-      <h2 data-i18n="salesTitle"></h2>
-      <p class="lead" data-i18n="salesLead"></p>
+  <section class="group">
+    <div class="wrap group-in">
+      <div><h2 data-i18n="groupTitle"></h2><p data-i18n="groupIntro"></p></div>
+      <a class="btn btn-outline" href="https://www.texal.cz/" target="_blank" rel="noopener"><span data-i18n="visitTexal"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
     </div>
-    <ul class="sales-list">
-      <li><span class="num">01</span><span data-i18n="sale1"></span></li>
-      <li><span class="num">02</span><span data-i18n="sale2"></span></li>
-    </ul>
-  </div>
-</section>
+  </section>
 
-<section class="sec group" id="group">
-  <div class="wrap group-in">
-    <div><h2 data-i18n="groupTitle"></h2><p data-i18n="groupIntro"></p></div>
-    <a class="btn btn-dark" href="https://www.texal.cz/" target="_blank" rel="noopener" data-i18n="visitTexal"></a>
-  </div>
-</section>
-
-<section class="sec contact" id="contact">
-  <div class="wrap split">
-    <div>
-      <h2 data-i18n="contactTitle"></h2>
-      <p class="lead" data-i18n="contactLead"></p>
-      <address class="legal">
-        <span class="lbl" data-i18n="ctOffice"></span>
-        <strong>INTEGRAZ, spol. s r.o. pro ŽV Záhorčí</strong><br>
-        Kyškovice 138<br>413 01 Kyškovice<br><span data-i18n="ctCountry"></span><br>
-        <span data-i18n="ctId"></span>: 44568860
-      </address>
-      <a class="link" href="https://www.openstreetmap.org/?mlat=50.450736&amp;mlon=14.277928#map=15/50.450736/14.277928" target="_blank" rel="noopener" data-i18n="openMap"></a>
+  <section class="contact" id="contact">
+    <div class="wrap contact-in">
+      <div>
+        <h2 data-i18n="contactTitle"></h2>
+        <p class="lead" data-i18n="contactLead"></p>
+        <address>
+          <strong>INTEGRAZ, spol. s r.o. pro ŽV Záhorčí</strong>
+          <span>Kyškovice 138</span>
+          <span>413 01 Kyškovice</span>
+          <span data-i18n="ctCountry"></span>
+          <span class="id"><span data-i18n="ctId"></span> 44568860</span>
+        </address>
+        <a class="text-link" href="https://www.openstreetmap.org/?mlat=50.450736&amp;mlon=14.277928#map=15/50.450736/14.277928" target="_blank" rel="noopener"><span data-i18n="openMap"></span> →</a>
+      </div>
+      <div class="map"><iframe title="Kyškovice 138, 413 01 Kyškovice" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=14.2619%2C50.4433%2C14.2939%2C50.4582&amp;layer=mapnik&amp;marker=50.450736%2C14.277928"></iframe></div>
     </div>
-    <div class="map"><iframe title="Kyškovice 138" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=14.2619%2C50.4433%2C14.2939%2C50.4582&amp;layer=mapnik&amp;marker=50.450736%2C14.277928"></iframe></div>
-  </div>
-</section>
+  </section>
 </main>
 
 <footer class="ftr">
-  <div class="wrap ftr-in">
-    <a class="brand" href="#top" aria-label="INTEGRAZ"><img src="images/logo-mark.png" alt="" width="36" height="26"><span>INTEGRAZ</span></a>
-    <p class="ftr-slogan">Professionals in nature</p>
-    <p class="ftr-legal">© 2026 INTEGRAZ, spol. s r.o. pro ŽV Záhorčí · IČO 44568860 · <span data-i18n="rights"></span></p>
+  <div class="wrap">
+    <div class="ftr-top">
+      <a class="brand" href="#top"><img src="images/logo-mark.png" alt="" width="36" height="26"><span>INTEGRAZ</span></a>
+      <p class="ftr-slogan">Professionals in nature</p>
+    </div>
+    <p class="ftr-legal">© 2026 INTEGRAZ, spol. s r.o. pro ŽV Záhorčí · Kyškovice 138, 413 01 Kyškovice · IČO 44568860 · <span data-i18n="rights"></span></p>
+    <p class="ftr-credit"><span data-i18n="credit"></span>: Dreamy Pixel (CC BY 4.0), Aktron (CC BY 3.0), Vladimír Vaněk / Wphoto (CC BY-SA 4.0) — Wikimedia Commons.</p>
   </div>
 </footer>
-<script src="i18n.js?v=5"></script>
-<script src="script.js?v=5"></script>
+<script src="i18n.js?v=6"></script>
+<script src="script.js?v=6"></script>
 </body>
 </html>
